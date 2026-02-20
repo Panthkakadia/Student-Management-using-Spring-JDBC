@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Edit Student</title></head>
+<body>
+<h2>Edit Student</h2>
+<form th:action="@{/students/update}" th:object="${student}" method="post">
+    <!-- Hidden field to carry the ID -->
+    <input type="hidden" th:field="*{id}"/>
+    <label>Name:   <input type="text" th:field="*{name}" required/></label><br/>
+    <label>Email:  <input type="email" th:field="*{email}" required/></label><br/>
+    <label>Course: <input type="text" th:field="*{course}" required/></label><br/>
+    <button type="submit">Update</button>
+    <a th:href="@{/students}">Cancel</a>
+</form>
+</body>
+</html>
